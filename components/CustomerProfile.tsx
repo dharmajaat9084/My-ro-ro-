@@ -168,22 +168,27 @@ const CustomerProfile: React.FC<{ customerId: string }> = ({ customerId }) => {
     const finalStatus = isPaying ? newStatus : getStatusForUnpaidMonth(selectedMonth.year, selectedMonth.month);
 
     if (paymentIndex !== -1) {
-        newPayments[paymentIndex] = {
-            ...newPayments[paymentIndex],
-            status: finalStatus,
-            notes: notes,
-            paymentDate: isPaying ? new Date().toISOString() : undefined,
-            amount: isPaying ? customer.monthlyRent : undefined,
-        };
+        const updatedPayment = { ...newPayments[paymentIndex], status: finalStatus, notes };
+        if (isPaying) {
+            updatedPayment.paymentDate = new Date().toISOString();
+            updatedPayment.amount = customer.monthlyRent;
+        } else {
+            delete updatedPayment.paymentDate;
+            delete updatedPayment.amount;
+        }
+        newPayments[paymentIndex] = updatedPayment;
     } else {
-         newPayments.push({
+        const newPayment: Payment = {
             year: selectedMonth.year,
             month: selectedMonth.month,
             status: finalStatus,
             notes: notes,
-            paymentDate: isPaying ? new Date().toISOString() : undefined,
-            amount: isPaying ? customer.monthlyRent : undefined,
-        });
+        };
+        if (isPaying) {
+            newPayment.paymentDate = new Date().toISOString();
+            newPayment.amount = customer.monthlyRent;
+        }
+        newPayments.push(newPayment);
     }
     
     try {
@@ -237,23 +242,33 @@ const CustomerProfile: React.FC<{ customerId: string }> = ({ customerId }) => {
         const finalStatus = isPaying ? newStatus : getStatusForUnpaidMonth(selected.year, selected.month);
 
         if (paymentIndex !== -1) {
-            const existingNote = newPayments[paymentIndex].notes;
-            newPayments[paymentIndex] = {
-                ...newPayments[paymentIndex],
+            const existingPayment = newPayments[paymentIndex];
+            const existingNote = existingPayment.notes;
+            const updatedPayment = {
+                ...existingPayment,
                 status: finalStatus,
-                paymentDate: isPaying ? new Date().toISOString() : undefined,
-                amount: isPaying ? customer.monthlyRent : undefined,
                 notes: isPaying ? (existingNote ? `${existingNote}\n${note}` : note) : existingNote,
             };
+            if (isPaying) {
+                updatedPayment.paymentDate = new Date().toISOString();
+                updatedPayment.amount = customer.monthlyRent;
+            } else {
+                delete updatedPayment.paymentDate;
+                delete updatedPayment.amount;
+            }
+            newPayments[paymentIndex] = updatedPayment;
         } else {
-             newPayments.push({
+            const newPayment: Payment = {
                 year: selected.year,
                 month: selected.month,
                 status: finalStatus,
-                paymentDate: isPaying ? new Date().toISOString() : undefined,
-                amount: isPaying ? customer.monthlyRent : undefined,
                 notes: isPaying ? note : '',
-            });
+            };
+            if (isPaying) {
+                newPayment.paymentDate = new Date().toISOString();
+                newPayment.amount = customer.monthlyRent;
+            }
+            newPayments.push(newPayment);
         }
     });
 

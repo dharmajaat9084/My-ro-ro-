@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>RO-Track: Rental Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: { '50': '#f0f3f8', '100': '#d9e1ee', '200': '#b7c4d5', '300': '#96a6bb', '400': '#7789a0', '500': '#596c82', '600': '#3E4C5E', '700': '#384556', '800': '#333e4d', '900': '#2a3340', '950': '#222933' }
+            }
+          }
+        }
+      }
+    </script>
+</head>
+  <body class="bg-gray-50 dark:bg-gray-900">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
